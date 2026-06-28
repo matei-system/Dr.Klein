@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Maria Klein · Zahnärztin in Traun</title>
+<meta name="description" content="Dr. Maria Klein – Ihre Zahnärztin in Traun. Alle Kassen. Implantate, Kronen, Bleaching, PZR & mehr. Gferetfeldstraße 9, 4050 Traun. Tel: +43 7229 62582">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:    #1E3A5F;
+  --navy-lt: #2B4F7A;
+  --teal:    #2A9D8F;
+  --teal-lt: #3AB5A6;
+  --mint:    #E8F5F0;
+  --mint-md: #C8E8E0;
+  --white:   #FFFFFF;
+  --off:     #F8FAFB;
+  --gray:    #637587;
+  --gray-lt: #E2EAF0;
+  --ink:     #0F1F30;
+  --gold:    #E9C46A;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  color: var(--ink);
+  background: var(--white);
+  overflow-x: hidden;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 5vw;
+  transition: background 0.4s, box-shadow 0.4s;
+}
+nav.scrolled {
+  background: rgba(255,255,255,0.97);
+  box-shadow: 0 1px 0 var(--gray-lt);
+  backdrop-filter: blur(12px);
+}
+.nav-logo { text-decoration: none; }
+.nav-logo-name {
+  font-size: 1rem; font-weight: 700;
+  color: var(--white); letter-spacing: -0.01em; line-height: 1;
+  transition: color 0.4s;
+}
+nav.scrolled .nav-logo-name { color: var(--navy); }
+.nav-logo-sub {
+  font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(255,255,255,0.6); margin-top: 2px; display: block;
+  transition: color 0.4s;
+}
+nav.scrolled .nav-logo-sub { color: var(--gray); }
+.nav-links { display: flex; align-items: center; gap: 2.2rem; list-style: none; }
+.nav-links a {
+  font-size: 0.82rem; font-weight: 500;
+  color: rgba(255,255,255,0.75); text-decoration: none; transition: color 0.3s;
+}
+nav.scrolled .nav-links a { color: var(--gray); }
+.nav-links a:hover { color: var(--white) !important; }
+nav.scrolled .nav-links a:hover { color: var(--navy) !important; }
+.nav-cta {
+  background: var(--teal) !important;
+  color: var(--white) !important;
+  padding: 0.55rem 1.4rem;
+  border-radius: 50px;
+  font-size: 0.78rem !important; font-weight: 600 !important;
+  transition: background 0.25s, transform 0.2s !important;
+  white-space: nowrap;
+}
+.nav-cta:hover { background: var(--teal-lt) !important; transform: translateY(-1px); }
+.ham { display: none; flex-direction: column; gap: 4px; cursor: pointer; }
+.ham span { width: 20px; height: 1.5px; border-radius: 2px; display: block; transition: 0.3s; background: white; }
+nav.scrolled .ham span { background: var(--navy); }
+
+/* ── HERO ── */
+.hero {
+  height: 100vh; min-height: 600px;
+  position: relative; overflow: hidden;
+  display: flex; align-items: flex-end;
+}
+.hero-img {
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1600&q=80') center/cover no-repeat;
+  transform: scale(1.05);
+  animation: heroZoom 8s ease-out forwards;
+}
+@keyframes heroZoom { to { transform: scale(1); } }
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(15,31,48,0.92) 0%,
+    rgba(15,31,48,0.55) 45%,
+    rgba(15,31,48,0.2) 100%
+  );
+}
+.hero-content {
+  position: relative; z-index: 2;
+  padding: 0 5vw 5rem;
+  max-width: 1100px; margin: 0 auto; width: 100%;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  background: rgba(42,157,143,0.2);
+  border: 1px solid rgba(42,157,143,0.35);
+  border-radius: 50px;
+  padding: 0.3rem 0.9rem;
+  margin-bottom: 1.5rem;
+  opacity: 0; animation: up 0.8s ease forwards 0.4s;
+}
+.hero-eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); animation: blink 2s ease-in-out infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.hero-eyebrow span { font-size: 0.68rem; font-weight: 500; color: rgba(255,255,255,0.85); letter-spacing: 0.08em; }
+.hero-title {
+  font-size: clamp(2.6rem, 6vw, 5.5rem);
+  font-weight: 700; line-height: 1.02;
+  letter-spacing: -0.03em; color: var(--white);
+  margin-bottom: 1.2rem;
+  opacity: 0; animation: up 0.9s ease forwards 0.6s;
+}
+.hero-title .teal { color: #4ECDC4; }
+.hero-sub {
+  font-size: 1rem; font-weight: 300;
+  color: rgba(255,255,255,0.65); max-width: 500px;
+  line-height: 1.8; margin-bottom: 2.5rem;
+  opacity: 0; animation: up 0.9s ease forwards 0.8s;
+}
+.hero-actions {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  opacity: 0; animation: up 0.9s ease forwards 1s;
+}
+.btn-teal {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.9rem 2rem;
+  background: var(--teal); color: var(--white);
+  font-size: 0.85rem; font-weight: 600;
+  border-radius: 50px; text-decoration: none;
+  transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+}
+.btn-teal:hover { background: var(--teal-lt); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(42,157,143,0.4); }
+.btn-ghost-wt {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.9rem 2rem;
+  border: 1px solid rgba(255,255,255,0.3); color: var(--white);
+  font-size: 0.85rem; font-weight: 400;
+  border-radius: 50px; text-decoration: none;
+  transition: border-color 0.25s, background 0.25s;
+}
+.btn-ghost-wt:hover { border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.07); }
+.hero-scroll {
+  position: absolute; bottom: 2rem; right: 5vw;
+  display: flex; align-items: center; gap: 0.6rem;
+  opacity: 0; animation: up 0.8s ease forwards 1.4s;
+}
+.hero-scroll span { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+.scroll-line { width: 40px; height: 1px; background: rgba(255,255,255,0.25); position: relative; overflow: hidden; }
+.scroll-line::after {
+  content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+  background: var(--teal);
+  animation: scanline 2s ease-in-out infinite;
+}
+@keyframes scanline { 0%{left:-100%} 100%{left:100%} }
+@keyframes up { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── KASSEN STRIP ── */
+.strip {
+  background: var(--navy);
+  padding: 1rem 5vw;
+}
+.strip-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 1rem;
+}
+.strip-item { display: flex; align-items: center; gap: 0.5rem; }
+.strip-item span { font-size: 0.75rem; font-weight: 500; color: rgba(255,255,255,0.8); }
+.strip-icon { font-size: 0.9rem; }
+
+/* ── SECTIONS ── */
+.sec { padding: 7rem 5vw; }
+.sec-inner { max-width: 1100px; margin: 0 auto; }
+.sec-label {
+  font-size: 0.62rem; font-weight: 600; letter-spacing: 0.28em;
+  text-transform: uppercase; color: var(--teal); margin-bottom: 0.8rem;
+  display: flex; align-items: center; gap: 0.7rem;
+}
+.sec-label::before { content: ''; width: 20px; height: 1.5px; background: var(--teal); flex-shrink: 0; }
+.sec-title {
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 700; letter-spacing: -0.02em;
+  line-height: 1.1; color: var(--navy); margin-bottom: 1rem;
+}
+.sec-title em { font-style: normal; color: var(--teal); }
+.sec-body { font-size: 0.92rem; color: var(--gray); max-width: 520px; line-height: 1.9; }
+
+/* ── LEISTUNGEN ── */
+.leistungen-sec { background: var(--white); }
+.leistungen-top {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 3rem; align-items: end; margin-bottom: 4rem;
+}
+.leistungen-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.l-card {
+  background: var(--off);
+  border-radius: 16px; padding: 1.8rem;
+  border: 1px solid transparent;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+.l-card:hover {
+  border-color: var(--mint-md);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(30,58,95,0.08);
+}
+.l-icon {
+  width: 46px; height: 46px;
+  background: var(--mint); border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; margin-bottom: 1.1rem;
+  transition: background 0.3s;
+}
+.l-card:hover .l-icon { background: var(--teal); }
+.l-name { font-size: 0.95rem; font-weight: 600; color: var(--navy); margin-bottom: 0.45rem; line-height: 1.3; }
+.l-desc { font-size: 0.81rem; color: var(--gray); line-height: 1.75; }
+
+/* ── ABOUT / BILD SPLIT ── */
+.about-sec { background: var(--off); }
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0; border-radius: 20px; overflow: hidden;
+  box-shadow: 0 20px 60px rgba(30,58,95,0.1);
+}
+.about-img {
+  background: url('https://images.unsplash.com/photo-1588776814546-1ffedbe47100?w=900&q=80') center/cover no-repeat;
+  min-height: 520px;
+}
+.about-text {
+  background: var(--navy);
+  padding: 4rem 3.5rem;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.about-text .sec-label { color: #4ECDC4; }
+.about-text .sec-label::before { background: #4ECDC4; }
+.about-text .sec-title { color: var(--white); }
+.about-text .sec-title em { color: #4ECDC4; }
+.about-text .sec-body { color: rgba(255,255,255,0.6); margin-bottom: 2rem; }
+.about-features { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+.about-features li {
+  display: flex; align-items: center; gap: 0.7rem;
+  font-size: 0.86rem; color: rgba(255,255,255,0.75);
+}
+.about-features li::before {
+  content: '✓';
+  width: 20px; height: 20px; flex-shrink: 0;
+  background: rgba(42,157,143,0.2);
+  border-radius: 50%;
+  color: #4ECDC4; font-size: 0.7rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ── IMAGE ROW ── */
+.img-row-sec { background: var(--white); padding: 0 5vw 7rem; }
+.img-row {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr;
+  gap: 1rem; border-radius: 16px; overflow: hidden;
+}
+.img-row-item {
+  overflow: hidden; position: relative;
+  min-height: 280px;
+}
+.img-row-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+  display: block;
+}
+.img-row-item:hover img { transform: scale(1.04); }
+.img-row-caption {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 2rem 1.2rem 0.9rem;
+  background: linear-gradient(to top, rgba(15,31,48,0.75), transparent);
+  font-size: 0.68rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(255,255,255,0.85);
+  opacity: 0; transition: opacity 0.3s;
+}
+.img-row-item:hover .img-row-caption { opacity: 1; }
+
+/* ── ÖFFNUNGSZEITEN ── */
+.zeiten-sec { background: var(--mint); }
+.zeiten-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 5rem; align-items: start;
+}
+.zeiten-table { margin-top: 2rem; border-radius: 12px; overflow: hidden; background: var(--white); }
+.zeiten-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.9rem 1.4rem;
+  border-bottom: 1px solid var(--gray-lt);
+  font-size: 0.88rem;
+  transition: background 0.2s;
+}
+.zeiten-row:last-child { border-bottom: none; }
+.zeiten-row:hover { background: var(--off); }
+.zeiten-day { font-weight: 600; color: var(--navy); }
+.zeiten-time { color: var(--gray); font-size: 0.82rem; }
+.zeiten-time.off { opacity: 0.4; }
+.zeiten-note {
+  margin-top: 1rem; padding: 1rem 1.2rem;
+  background: rgba(42,157,143,0.1);
+  border-left: 3px solid var(--teal);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.8rem; color: var(--navy); line-height: 1.7;
+}
+.kontakt-cards { display: flex; flex-direction: column; gap: 0.9rem; margin-top: 1.5rem; }
+.k-card {
+  display: flex; align-items: center; gap: 1rem;
+  background: var(--white); border: 1px solid var(--mint-md);
+  border-radius: 12px; padding: 1.1rem 1.3rem;
+  text-decoration: none;
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+.k-card:hover { border-color: var(--teal); transform: translateX(4px); box-shadow: 0 4px 20px rgba(42,157,143,0.1); }
+.k-icon { width: 40px; height: 40px; flex-shrink: 0; background: var(--mint); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+.k-lbl { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--teal); }
+.k-val { font-size: 0.9rem; font-weight: 600; color: var(--navy); margin-top: 1px; }
+
+/* ── STATS ── */
+.stats-sec { background: var(--navy); padding: 5rem 5vw; }
+.stats-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: rgba(255,255,255,0.06);
+  border-radius: 16px; overflow: hidden;
+}
+.stat-block {
+  background: rgba(255,255,255,0.03);
+  padding: 2.5rem 2rem; text-align: center;
+  transition: background 0.3s;
+}
+.stat-block:hover { background: rgba(42,157,143,0.08); }
+.stat-val {
+  font-size: 2.8rem; font-weight: 700;
+  color: var(--white); letter-spacing: -0.03em; line-height: 1;
+}
+.stat-val span { color: #4ECDC4; }
+.stat-label { font-size: 0.72rem; color: rgba(255,255,255,0.45); margin-top: 0.4rem; }
+
+/* ── JOBS ── */
+.jobs-sec { background: var(--white); }
+.jobs-card {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: center;
+  background: var(--off);
+  border: 1px solid var(--gray-lt);
+  border-radius: 20px; padding: 3.5rem;
+  margin-top: 3rem;
+  position: relative; overflow: hidden;
+}
+.jobs-card::before {
+  content: ''; position: absolute; top: 0; left: 0;
+  width: 4px; height: 100%; background: var(--teal);
+}
+.jobs-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: rgba(42,157,143,0.1);
+  border: 1px solid rgba(42,157,143,0.2);
+  border-radius: 50px; padding: 0.3rem 0.9rem;
+  font-size: 0.65rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 1rem;
+}
+.jobs-badge-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); animation: blink 2s ease-in-out infinite; }
+.jobs-title { font-size: 1.5rem; font-weight: 700; color: var(--navy); margin-bottom: 0.7rem; letter-spacing: -0.01em; }
+.jobs-body { font-size: 0.88rem; color: var(--gray); line-height: 1.8; }
+.jobs-list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+.jobs-list li {
+  display: flex; align-items: center; gap: 0.7rem;
+  font-size: 0.86rem; color: var(--gray);
+}
+.jobs-list li::before { content: '→'; color: var(--teal); font-weight: 700; flex-shrink: 0; }
+
+/* ── CTA ── */
+.cta-sec {
+  position: relative; overflow: hidden;
+  padding: 0;
+}
+.cta-img {
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=1400&q=80') center/cover no-repeat;
+}
+.cta-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(30,58,95,0.94) 0%, rgba(42,157,143,0.85) 100%);
+}
+.cta-inner {
+  position: relative; z-index: 1;
+  padding: 7rem 5vw; text-align: center;
+  max-width: 700px; margin: 0 auto;
+}
+.cta-title {
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 700; letter-spacing: -0.02em;
+  color: var(--white); line-height: 1.1; margin-bottom: 1.2rem;
+}
+.cta-title span { color: #4ECDC4; }
+.cta-sub { font-size: 0.95rem; color: rgba(255,255,255,0.65); margin-bottom: 2.5rem; line-height: 1.8; }
+.cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.btn-white-solid {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.95rem 2rem; background: var(--white); color: var(--navy);
+  font-size: 0.85rem; font-weight: 700; border-radius: 50px;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-white-solid:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,255,255,0.25); }
+.btn-outline-wt-solid {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.95rem 2rem;
+  border: 1.5px solid rgba(255,255,255,0.4); color: var(--white);
+  font-size: 0.85rem; font-weight: 500; border-radius: 50px;
+  text-decoration: none;
+  transition: border-color 0.25s, background 0.25s;
+}
+.btn-outline-wt-solid:hover { border-color: rgba(255,255,255,0.8); background: rgba(255,255,255,0.08); }
+
+/* ── FOOTER ── */
+footer { background: var(--ink); padding: 3.5rem 5vw 2rem; }
+.footer-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 4rem; margin-bottom: 2.5rem;
+}
+.f-brand { font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 0.3rem; }
+.f-sub { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 1rem; display: block; }
+.f-desc { font-size: 0.8rem; color: rgba(255,255,255,0.4); line-height: 1.85; }
+.f-col-title { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 1rem; }
+.f-links { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+.f-links a { font-size: 0.82rem; color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.25s; }
+.f-links a:hover { color: rgba(255,255,255,0.8); }
+.f-contact { font-size: 0.82rem; color: rgba(255,255,255,0.45); line-height: 2; }
+.f-contact a { color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.25s; }
+.f-contact a:hover { color: rgba(255,255,255,0.8); }
+.f-bottom {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 1.5rem;
+  font-size: 0.7rem; color: rgba(255,255,255,0.22);
+  flex-wrap: wrap; gap: 0.5rem;
+}
+.f-legal { display: flex; gap: 1.5rem; }
+.f-legal a { color: rgba(255,255,255,0.22); text-decoration: none; transition: color 0.25s; }
+.f-legal a:hover { color: rgba(255,255,255,0.5); }
+
+/* ── REVEAL ── */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-left { opacity: 0; transform: translateX(-20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal-left.visible { opacity: 1; transform: none; }
+.reveal-right { opacity: 0; transform: translateX(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal-right.visible { opacity: 1; transform: none; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 960px) {
+  nav { padding: 1rem 5vw; }
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex; flex-direction: column;
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: rgba(255,255,255,0.98);
+    padding: 1.5rem 5vw; gap: 1.2rem;
+    box-shadow: 0 8px 30px rgba(30,58,95,0.1);
+  }
+  .nav-links.open a { color: var(--navy) !important; }
+  .ham { display: flex; }
+  .sec { padding: 5rem 5vw; }
+  .leistungen-top, .zeiten-grid, .about-grid, .jobs-card { grid-template-columns: 1fr; gap: 2rem; }
+  .about-img { min-height: 300px; }
+  .leistungen-grid { grid-template-columns: 1fr 1fr; }
+  .img-row { grid-template-columns: 1fr 1fr; }
+  .stats-inner { grid-template-columns: 1fr 1fr; }
+  .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .f-bottom { flex-direction: column; text-align: center; }
+  .strip-inner { justify-content: center; }
+  .hero-actions { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 600px) {
+  .leistungen-grid, .img-row, .stats-inner { grid-template-columns: 1fr; }
+  .hero-title { font-size: 2.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-name">Dr. Maria Klein</span>
+    <span class="nav-logo-sub">Zahnärztin · Traun</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#leistungen">Leistungen</a></li>
+    <li><a href="#praxis">Praxis</a></li>
+    <li><a href="#zeiten">Öffnungszeiten</a></li>
+    <li><a href="#jobs">Jobs</a></li>
+    <li><a href="tel:+43722962582" class="nav-cta">+43 7229 62582</a></li>
+  </ul>
+  <div class="ham" id="ham"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-dot"></div>
+      <span>Alle Kassen · Gferetfeldstraße 9, Traun</span>
+    </div>
+    <h1 class="hero-title">
+      Gesunde Zähne.<br><span class="teal">Strahlendes Lächeln.</span>
+    </h1>
+    <p class="hero-sub">Moderne Zahnmedizin in entspannter Atmosphäre — von der Prophylaxe bis zum Implantat. Dr. Maria Klein und ihr Team freuen sich auf Sie.</p>
+    <div class="hero-actions">
+      <a href="tel:+43722962582" class="btn-teal">
+        Termin vereinbaren
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M1 8H15M8 1L15 8L8 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#leistungen" class="btn-ghost-wt">Leistungen ansehen</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scrollen</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <div class="strip-item"><span class="strip-icon">✓</span><span>Alle Kassen akzeptiert</span></div>
+    <div class="strip-item"><span class="strip-icon">📅</span><span>Termine nach Vereinbarung</span></div>
+    <div class="strip-item"><span class="strip-icon">🔬</span><span>Modernste Behandlungsmethoden</span></div>
+    <div class="strip-item"><span class="strip-icon">📍</span><span>Gferetfeldstraße 9, Traun</span></div>
+  </div>
+</div>
+
+<!-- LEISTUNGEN -->
+<section id="leistungen" class="sec leistungen-sec">
+  <div class="sec-inner">
+    <div class="leistungen-top">
+      <div class="reveal">
+        <p class="sec-label">Leistungen</p>
+        <h2 class="sec-title">Alles für Ihre <em>Zahngesundheit</em></h2>
+      </div>
+      <div class="reveal" style="transition-delay:0.1s;">
+        <p class="sec-body">Technisch hochwertiger Zahnersatz, Prophylaxe, Implantate und Ästhetik — das gesamte Spektrum moderner Zahnmedizin unter einem Dach.</p>
+      </div>
+    </div>
+    <div class="leistungen-grid">
+      <div class="l-card reveal">
+        <div class="l-icon">👑</div>
+        <div class="l-name">Kronen & Brücken</div>
+        <div class="l-desc">Hochwertiger, festsitzender Zahnersatz aus Zirkon — ästhetisch, langlebig, naturidentisch.</div>
+      </div>
+      <div class="l-card reveal" style="transition-delay:0.07s;">
+        <div class="l-icon">🔩</div>
+        <div class="l-name">Zahnimplantate</div>
+        <div class="l-desc">Titan oder Keramik (metallfrei) — in Kooperation mit erfahrenen Implantologen für dauerhaften Ersatz.</div>
+      </div>
+      <div class="l-card reveal" style="transition-delay:0.14s;">
+        <div class="l-icon">🦷</div>
+        <div class="l-name">Prothese & Teilprothese</div>
+        <div class="l-desc">Herausnehmbarer Zahnersatz, sofort oder definitiv — perfekt angepasst, sicher und komfortabel.</div>
+      </div>
+      <div class="l-card reveal">
+        <div class="l-icon">✨</div>
+        <div class="l-name">Professionelle Zahnreinigung</div>
+        <div class="l-desc">PZR für strahlend saubere Zähne, Zahnsteinentfernung und Prophylaxe gegen Karies.</div>
+      </div>
+      <div class="l-card reveal" style="transition-delay:0.07s;">
+        <div class="l-icon">💎</div>
+        <div class="l-name">Veneers & Bleaching</div>
+        <div class="l-desc">Keramik- oder Kunststoffverblendschalen und professionelles Bleaching für Ihr Traumlächeln.</div>
+      </div>
+      <div class="l-card reveal" style="transition-delay:0.14s;">
+        <div class="l-icon">⚙️</div>
+        <div class="l-name">Wurzelbehandlung</div>
+        <div class="l-desc">Modernste Aufbereitung mit Endo-Motor und Ni-Ti-Feilen — schonend, präzise, erfolgreich.</div>
+      </div>
+      <div class="l-card reveal">
+        <div class="l-icon">🧩</div>
+        <div class="l-name">Inlay & Onlay</div>
+        <div class="l-desc">Individuell gefertigte Einlagefüllungen als schonende Alternative zur Vollkrone.</div>
+      </div>
+      <div class="l-card reveal" style="transition-delay:0.07s;">
+        <div class="l-icon">🛡️</div>
+        <div class="l-name">Fissurenversiegelung</div>
+        <div class="l-desc">Vorbeugend gegen Karies — besonders wichtig für Kinder und Jugendliche.</div>
+      </div>
+      <div class="l-card reveal" style="transition-delay:0.14s;">
+        <div class="l-icon">😬</div>
+        <div class="l-name">Zahnregulierungsschiene</div>
+        <div class="l-desc">Individuell angepasste Kunststoffschiene in Kooperation mit erfahrenem Labor.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / BILD SPLIT -->
+<section id="praxis" class="sec about-sec" style="background:var(--white); padding-bottom:0;">
+  <div class="sec-inner">
+    <div class="about-grid reveal">
+      <div class="about-img"></div>
+      <div class="about-text">
+        <p class="sec-label">Über die Praxis</p>
+        <h2 class="sec-title">Modern. Persönlich. <em>Vertrauensvoll.</em></h2>
+        <p class="sec-body">In unserer Ordination erwartet Sie eine freundliche Atmosphäre, modernste Technik und eine Ärztin, die sich wirklich Zeit für Sie nimmt — von der ersten Beratung bis zur abgeschlossenen Behandlung.</p>
+        <ul class="about-features">
+          <li>Alle Kassen & Privatpatienten willkommen</li>
+          <li>Moderne Behandlungsgeräte & Materialien</li>
+          <li>Individuelle Beratung ohne Zeitdruck</li>
+          <li>Metallfreie Implantate auf Wunsch</li>
+          <li>Kooperation mit Spezialisten</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMAGE ROW -->
+<div class="img-row-sec">
+  <div class="img-row reveal">
+    <div class="img-row-item" style="min-height:320px;">
+      <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&q=80" alt="Zahnarztpraxis">
+      <div class="img-row-caption">Unsere Ordination</div>
+    </div>
+    <div class="img-row-item">
+      <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600&q=80" alt="Behandlung">
+      <div class="img-row-caption">Moderne Behandlung</div>
+    </div>
+    <div class="img-row-item">
+      <img src="https://images.unsplash.com/photo-1571772996211-2f02c9727629?w=600&q=80" alt="Lächeln">
+      <div class="img-row-caption">Ihr Lächeln</div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-sec">
+  <div class="stats-inner">
+    <div class="stat-block reveal">
+      <div class="stat-val">100<span>%</span></div>
+      <div class="stat-label">Alle Kassen akzeptiert</div>
+    </div>
+    <div class="stat-block reveal" style="transition-delay:0.08s;">
+      <div class="stat-val">9<span>+</span></div>
+      <div class="stat-label">Leistungsbereiche</div>
+    </div>
+    <div class="stat-block reveal" style="transition-delay:0.16s;">
+      <div class="stat-val">0<span>€</span></div>
+      <div class="stat-label">Kostenlose Erstberatung</div>
+    </div>
+    <div class="stat-block reveal" style="transition-delay:0.24s;">
+      <div class="stat-val">4050</div>
+      <div class="stat-label">Traun, Österreich</div>
+    </div>
+  </div>
+</div>
+
+<!-- ÖFFNUNGSZEITEN -->
+<section id="zeiten" class="sec zeiten-sec">
+  <div class="sec-inner">
+    <div class="zeiten-grid">
+      <div class="reveal">
+        <p class="sec-label">Öffnungszeiten</p>
+        <h2 class="sec-title">Wann wir <em>für Sie da</em> sind</h2>
+        <div class="zeiten-table">
+          <div class="zeiten-row"><span class="zeiten-day">Montag</span><span class="zeiten-time">08:00 – 10:00 Uhr</span></div>
+          <div class="zeiten-row"><span class="zeiten-day">Dienstag</span><span class="zeiten-time">08:00 – 12:00 & 13:00 – 15:00</span></div>
+          <div class="zeiten-row"><span class="zeiten-day">Mittwoch</span><span class="zeiten-time">08:00 – 12:00 & 13:00 – 15:00</span></div>
+          <div class="zeiten-row"><span class="zeiten-day">Donnerstag</span><span class="zeiten-time">08:00 – 12:00 Uhr</span></div>
+          <div class="zeiten-row"><span class="zeiten-day">Freitag</span><span class="zeiten-time">08:00 – 10:00 Uhr</span></div>
+          <div class="zeiten-row"><span class="zeiten-day">Samstag</span><span class="zeiten-time off">Geschlossen</span></div>
+          <div class="zeiten-row"><span class="zeiten-day">Sonntag</span><span class="zeiten-time off">Geschlossen</span></div>
+        </div>
+        <div class="zeiten-note">Termine ausschließlich nach telefonischer Vereinbarung — wir nehmen uns Zeit für Sie.</div>
+      </div>
+      <div class="reveal" style="transition-delay:0.12s;">
+        <p class="sec-label">Kontakt</p>
+        <h2 class="sec-title">So erreichen <em>Sie uns</em></h2>
+        <div class="kontakt-cards">
+          <a href="tel:+43722962582" class="k-card">
+            <div class="k-icon">📞</div>
+            <div><div class="k-lbl">Telefon</div><div class="k-val">+43 7229 62582</div></div>
+          </a>
+          <a href="mailto:ordidr.klein@yahoo.com" class="k-card">
+            <div class="k-icon">✉️</div>
+            <div><div class="k-lbl">E-Mail</div><div class="k-val">ordidr.klein@yahoo.com</div></div>
+          </a>
+          <div class="k-card" style="cursor:default;">
+            <div class="k-icon">📍</div>
+            <div><div class="k-lbl">Adresse</div><div class="k-val">Gferetfeldstraße 9, 4050 Traun</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOBS -->
+<section id="jobs" class="sec jobs-sec">
+  <div class="sec-inner">
+    <div class="reveal">
+      <p class="sec-label">Karriere</p>
+      <h2 class="sec-title">Wir suchen <em>Verstärkung</em></h2>
+    </div>
+    <div class="jobs-card reveal">
+      <div>
+        <div class="jobs-badge"><div class="jobs-badge-dot"></div>Stelle offen</div>
+        <div class="jobs-title">ZahnarztassistentIn mit Prophylaxe</div>
+        <p class="jobs-body">Wir suchen eine engagierte Assistentin / einen engagierten Assistenten mit oder ohne Prophylaxe-Ausbildung zur Verstärkung unseres Teams in Traun.</p>
+        <div style="margin-top:1.5rem;">
+          <a href="mailto:ordidr.klein@yahoo.com" class="btn-teal" style="display:inline-flex; font-size:0.82rem; padding:0.75rem 1.6rem;">Jetzt bewerben</a>
+        </div>
+      </div>
+      <ul class="jobs-list">
+        <li>Freundliches, eingespieltes Team</li>
+        <li>Moderne, gut ausgestattete Ordination</li>
+        <li>Geregelte Arbeitszeiten</li>
+        <li>Alle Kassen — breites Patientenspektrum</li>
+        <li>Weiterbildung gefördert</li>
+        <li>Angenehmes Arbeitsumfeld in Traun</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec">
+  <div class="cta-img"></div>
+  <div class="cta-overlay"></div>
+  <div class="cta-inner reveal">
+    <h2 class="cta-title">Ihr Lächeln verdient<br><span>das Beste.</span></h2>
+    <p class="cta-sub">Vereinbaren Sie noch heute einen Termin — wir freuen uns auf Sie und Ihre Familie.</p>
+    <div class="cta-btns">
+      <a href="tel:+43722962582" class="btn-white-solid">📞 +43 7229 62582</a>
+      <a href="mailto:ordidr.klein@yahoo.com" class="btn-outline-wt-solid">E-Mail schreiben</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="f-brand">Dr. Maria Klein</div>
+      <span class="f-sub">Zahnärztin · 4050 Traun</span>
+      <p class="f-desc">Moderne Zahnmedizin für die ganze Familie. Alle Kassen. Individuelle Beratung. Höchste Qualität in Traun und Umgebung.</p>
+    </div>
+    <div>
+      <div class="f-col-title">Leistungen</div>
+      <ul class="f-links">
+        <li><a href="#leistungen">Kronen & Brücken</a></li>
+        <li><a href="#leistungen">Zahnimplantate</a></li>
+        <li><a href="#leistungen">Prophylaxe & PZR</a></li>
+        <li><a href="#leistungen">Veneers & Bleaching</a></li>
+        <li><a href="#leistungen">Wurzelbehandlung</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-col-title">Kontakt</div>
+      <div class="f-contact">
+        Gferetfeldstraße 9<br>
+        4050 Traun<br>
+        <a href="tel:+43722962582">+43 7229 62582</a><br>
+        <a href="mailto:ordidr.klein@yahoo.com">ordidr.klein@yahoo.com</a>
+      </div>
+    </div>
+  </div>
+  <div class="f-bottom">
+    <span>© 2025 Dr. Maria Klein · Zahnarztpraxis Traun</span>
+    <div class="f-legal">
+      <a href="#">Impressum</a>
+      <a href="#">Datenschutz</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 80));
+
+  // Hamburger
+  const ham = document.getElementById('ham');
+  const nl = document.getElementById('navLinks');
+  ham.addEventListener('click', () => nl.classList.toggle('open'));
+  nl.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nl.classList.remove('open')));
+
+  // Reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
